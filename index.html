@@ -99,6 +99,22 @@ nav.bottom button.add svg{background:var(--teal);color:#06231F;border-radius:12p
  .scene .tw{animation:tw 2.4s ease-in-out infinite}.scene .drip{animation:drip 2.8s ease-in infinite}
 }
 @keyframes bob{50%{transform:translateY(3px)}}
+/* cat life: blinking, looking, head tilt, ear twitch, petting */
+svg.cat{cursor:pointer;overflow:visible}
+.cat .head,.cat .eyes,.cat .look,.cat .earL,.cat .earR{transform-box:fill-box}
+.cat .eyes{transform-origin:50% 50%;transition:transform .09s ease-in}
+.cat.blink .eyes{transform:scaleY(.08)}
+.cat .look{transition:transform .35s ease}
+.cat.lookL .look{transform:translateX(-5px)}.cat.lookR .look{transform:translateX(5px)}.cat.lookU .look{transform:translateY(-3px)}
+.cat .head{transform-origin:50% 85%;transition:transform .45s ease}
+.cat.tiltL .head{transform:rotate(-8deg)}.cat.tiltR .head{transform:rotate(8deg)}
+.cat .earL,.cat .earR{transform-origin:50% 100%}
+.cat.twL .earL{animation:twitch .45s ease}.cat.twR .earR{animation:twitch .45s ease reverse}
+@keyframes twitch{30%{transform:rotate(-14deg)}65%{transform:rotate(7deg)}}
+.cat.pet .head{animation:pet .5s ease}
+@keyframes pet{30%{transform:translateY(-8px) scale(1.04)}60%{transform:translateY(0) scale(.98)}}
+.cat .heart{animation:heart 1s ease-out forwards}
+@keyframes heart{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-40px) scale(1.1);opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes wig{50%{transform:rotate(-6deg)}}
 @keyframes zz{50%{transform:translate(4px,-4px);opacity:.6}}
@@ -293,7 +309,7 @@ const PDFJS_W = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.work
 /* ========== state ========== */
 const KEY = 'daftar.v1';
 /* ===== edit these two lines when you publish a new version ===== */
-const APP_VERSION = '0.3.1';
+const APP_VERSION = '0.3.2';
 /* Feedback link: put a Google Form, WhatsApp (https://wa.me/...) or email link here.
    Left empty, Daftar uses your GitHub repo's "New issue" page automatically when hosted on GitHub Pages. */
 const FEEDBACK_URL = '';
@@ -380,18 +396,22 @@ cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="current
 globe:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
 warn:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>'
 };
+/* The cat is built from parts (ears, eyes, mouth) so it can blink and move. */
 function catFace(mood){
-  const head='<polygon points="48,80 58,30 92,60" fill="#F2A93B"/><polygon points="152,80 142,30 108,60" fill="#F2A93B"/><polygon points="58,68 62,44 80,60" fill="#E8836B"/><polygon points="142,68 138,44 120,60" fill="#E8836B"/><ellipse cx="100" cy="108" rx="60" ry="52" fill="#F2A93B"/><ellipse cx="100" cy="128" rx="24" ry="15" fill="#FFD9A0"/><path d="M94 119 h12 l-6 7 z" fill="#1A1D22"/>';
+  const D='#1A1D22';
+  const ears='<g class="earL"><polygon points="48,80 58,30 92,60" fill="#F2A93B"/><polygon points="58,68 62,44 80,60" fill="#E8836B"/></g><g class="earR"><polygon points="152,80 142,30 108,60" fill="#F2A93B"/><polygon points="142,68 138,44 120,60" fill="#E8836B"/></g>';
+  const face='<ellipse cx="100" cy="108" rx="60" ry="52" fill="#F2A93B"/><ellipse cx="100" cy="128" rx="24" ry="15" fill="#FFD9A0"/><path d="M94 119 h12 l-6 7 z" fill="'+D+'"/>';
   const gog='<rect x="40" y="68" width="120" height="12" rx="6" fill="#2A3038"/><circle cx="78" cy="72" r="16" fill="#2BB3A3" stroke="#2A3038" stroke-width="6"/><circle cx="122" cy="72" r="16" fill="#2BB3A3" stroke="#2A3038" stroke-width="6"/><circle cx="73" cy="67" r="4" fill="#BFF3EC"/><circle cx="117" cy="67" r="4" fill="#BFF3EC"/>';
-  const wh='<g stroke="#1A1D22" stroke-width="2.5" stroke-linecap="round"><line x1="58" y1="122" x2="32" y2="117"/><line x1="58" y1="130" x2="32" y2="134"/><line x1="142" y1="122" x2="168" y2="117"/><line x1="142" y1="130" x2="168" y2="134"/></g>';
-  let f;
-  if(mood==='happy') f='<path d="M72 108 q8 -10 16 0 M112 108 q8 -10 16 0" stroke="#1A1D22" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M86 130 q14 14 28 0" stroke="#1A1D22" stroke-width="4" fill="none" stroke-linecap="round"/>';
-  else if(mood==='worried') f='<path d="M68 100 L88 94 M132 100 L112 94" stroke="#1A1D22" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="108" r="6" fill="#1A1D22"/><circle cx="120" cy="108" r="6" fill="#1A1D22"/><path d="M86 134 q4 -5 7 0 q3.5 5 7 0 q3.5 -5 7 0 q3.5 5 7 0" stroke="#1A1D22" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-  else if(mood==='alarm') f='<circle cx="80" cy="108" r="10" fill="#fff"/><circle cx="120" cy="108" r="10" fill="#fff"/><circle cx="80" cy="109" r="4.5" fill="#1A1D22"/><circle cx="120" cy="109" r="4.5" fill="#1A1D22"/><ellipse cx="100" cy="137" rx="6" ry="7" fill="#1A1D22"/><path d="M164 84 q-9 13 0 18 q9 -5 0 -18 z" fill="#7CC7FF"/>';
-  else if(mood==='focus') f='<circle cx="80" cy="113" r="6" fill="#1A1D22"/><circle cx="120" cy="113" r="6" fill="#1A1D22"/><circle cx="81.5" cy="111.5" r="1.8" fill="#fff"/><circle cx="121.5" cy="111.5" r="1.8" fill="#fff"/><path d="M94 132 q6 4 12 0" stroke="#1A1D22" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-  else if(mood==='sleep') f='<path d="M72 106 q8 8 16 0 M112 106 q8 8 16 0" stroke="#1A1D22" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M95 131 q5 3 10 0" stroke="#1A1D22" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-  else f='<circle cx="80" cy="106" r="7" fill="#1A1D22"/><circle cx="120" cy="106" r="7" fill="#1A1D22"/><circle cx="82" cy="104" r="2.2" fill="#fff"/><circle cx="122" cy="104" r="2.2" fill="#fff"/><path d="M100 126 q-6 8 -13 3 M100 126 q6 8 13 3" stroke="#1A1D22" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
-  return head+f+(mood==='logo'?wh:'')+gog;
+  const wh='<g stroke="'+D+'" stroke-width="2.5" stroke-linecap="round"><line x1="58" y1="122" x2="32" y2="117"/><line x1="58" y1="130" x2="32" y2="134"/><line x1="142" y1="122" x2="168" y2="117"/><line x1="142" y1="130" x2="168" y2="134"/></g>';
+  const dot=(y,r,g)=>'<circle cx="80" cy="'+y+'" r="'+r+'" fill="'+D+'"/><circle cx="120" cy="'+y+'" r="'+r+'" fill="'+D+'"/>'+(g?'<circle cx="'+(80+r*0.3)+'" cy="'+(y-r*0.3)+'" r="'+g+'" fill="#fff"/><circle cx="'+(120+r*0.3)+'" cy="'+(y-r*0.3)+'" r="'+g+'" fill="#fff"/>':'');
+  let eyes, mouth, extra='';
+  if(mood==='happy'){ eyes='<path d="M72 108 q8 -10 16 0 M112 108 q8 -10 16 0" stroke="'+D+'" stroke-width="5" fill="none" stroke-linecap="round"/>'; mouth='<path d="M86 130 q14 14 28 0" stroke="'+D+'" stroke-width="4" fill="none" stroke-linecap="round"/>'; }
+  else if(mood==='worried'){ extra='<path d="M68 100 L88 94 M132 100 L112 94" stroke="'+D+'" stroke-width="4" stroke-linecap="round"/>'; eyes=dot(108,6,0); mouth='<path d="M86 134 q4 -5 7 0 q3.5 5 7 0 q3.5 -5 7 0 q3.5 5 7 0" stroke="'+D+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>'; }
+  else if(mood==='alarm'){ eyes='<circle cx="80" cy="108" r="10" fill="#fff"/><circle cx="120" cy="108" r="10" fill="#fff"/><circle cx="80" cy="109" r="4.5" fill="'+D+'"/><circle cx="120" cy="109" r="4.5" fill="'+D+'"/>'; mouth='<ellipse cx="100" cy="137" rx="6" ry="7" fill="'+D+'"/>'; extra='<path d="M164 84 q-9 13 0 18 q9 -5 0 -18 z" fill="#7CC7FF"/>'; }
+  else if(mood==='focus'){ eyes=dot(113,6,1.8); mouth='<path d="M94 132 q6 4 12 0" stroke="'+D+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>'; }
+  else if(mood==='sleep'){ eyes='<path d="M72 106 q8 8 16 0 M112 106 q8 8 16 0" stroke="'+D+'" stroke-width="4.5" fill="none" stroke-linecap="round"/>'; mouth='<path d="M95 131 q5 3 10 0" stroke="'+D+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>'; }
+  else { eyes=dot(106,7,2.2); mouth='<path d="M100 126 q-6 8 -13 3 M100 126 q6 8 13 3" stroke="'+D+'" stroke-width="3.5" fill="none" stroke-linecap="round"/>'; }
+  return '<g class="head">'+ears+face+'<g class="look"><g class="eyes">'+eyes+'</g></g>'+mouth+extra+(mood==='logo'?wh:'')+gog+'</g>';
 }
 /* page-specific cat scenes: the cat does something that fits each page */
 const gearPath=(cx,cy,r,col,cls)=>'<g class="'+(cls||'')+'" style="transform-origin:'+cx+'px '+cy+'px"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="'+(r*0.42)+'" stroke-dasharray="'+(r*0.42)+' '+(r*0.38)+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.78)+'" fill="'+col+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.3)+'" fill="#12161C"/></g>';
@@ -405,10 +425,10 @@ const SCENES={
 };
 function sceneSVG(pose,size,label){
   const sc=SCENES[pose]||SCENES.home;
-  return '<svg class="scene" viewBox="-6 -6 212 216" width="'+size+'" height="'+size+'" '+(label?'role="img" aria-label="'+esc(label)+'"':'aria-hidden="true"')+'>'+sc.back+'<g class="bob">'+catFace(sc.face)+'</g>'+sc.front+'</svg>';
+  return '<svg class="scene cat'+(sc.face==='sleep'?' sleepy':'')+'" viewBox="-6 -6 212 216" width="'+size+'" height="'+size+'" '+(label?'role="img" aria-label="'+esc(label)+'"':'aria-hidden="true"')+'>'+sc.back+'<g class="bob">'+catFace(sc.face)+'</g>'+sc.front+'</svg>';
 }
 function pageHead(title,pose,extra){ return '<div class="ph"><h1>'+esc(title)+'</h1>'+(extra||'')+sceneSVG(pose,72)+'</div>'; }
-function catSVG(mood,label){ return '<svg viewBox="0 0 200 200" role="img" aria-label="'+esc(label||'')+'">'+catFace(mood)+'</svg>'; }
+function catSVG(mood,label){ return '<svg class="cat" viewBox="0 0 200 200" role="img" aria-label="'+esc(label||'')+'">'+catFace(mood)+'</svg>'; }
 function logoSVG(size){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" fill="#12161C"/><circle cx="100" cy="102" r="80" fill="none" stroke="#2BB3A3" stroke-width="18" stroke-dasharray="13 12.13"/><circle cx="100" cy="102" r="70" fill="#12161C" stroke="#2BB3A3" stroke-width="8"/><g transform="translate(100 106) scale(0.66) translate(-100 -100)">'+catFace('logo')+'</g></svg>';
 }
@@ -1107,6 +1127,39 @@ function startPWA(){
   setTimeout(checkVersion,4000); setInterval(checkVersion,30*60000);
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkVersion(); });
 }
+
+/* ========== cat life: random blinks and gestures (paused in background, off with reduce-motion) ========== */
+const calm=(()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } })();
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function catDo(el,cls,ms){ el.classList.add(cls); setTimeout(()=>el.classList.remove(cls),ms); }
+function blink(el){ catDo(el,'blink',130); if(Math.random()<0.2) setTimeout(()=>catDo(el,'blink',120),280); }
+function gesture(el){
+  const sleepy=el.classList.contains('sleepy');
+  const g=sleepy?(Math.random()<.5?'twL':'twR'):['lookLR','lookL','lookR','lookU','tiltL','tiltR','twL','twR','tiltLook'][Math.floor(Math.random()*9)];
+  if(g==='lookLR'){ catDo(el,'lookL',650); setTimeout(()=>catDo(el,'lookR',650),700); }
+  else if(g==='tiltLook'){ catDo(el,'tiltL',1300); setTimeout(()=>catDo(el,'lookR',700),300); }
+  else if(g==='twL'||g==='twR') catDo(el,g,460);
+  else catDo(el,g,g.startsWith('tilt')?1200:900);
+}
+function catTick(){
+  if(calm||document.hidden) return;
+  const now=Date.now();
+  document.querySelectorAll('svg.cat').forEach(el=>{
+    const st=el._st||(el._st={b:now+rnd(800,3500),g:now+rnd(2500,6000)});
+    if(now>st.b){ if(!el.classList.contains('sleepy')) blink(el); st.b=now+rnd(2500,6000); }
+    if(now>st.g){ gesture(el); st.g=now+rnd(4000,9000); }
+  });
+}
+setInterval(catTick,200);
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('svg.cat'); if(!el||e.target.closest('[data-act]')) return;
+  catDo(el,'pet',520); if(!calm){ blink(el); }
+  const NS='http://www.w3.org/2000/svg', h=document.createElementNS(NS,'path');
+  h.setAttribute('d','M100 40 c-6 -12 -24 -8 -20 6 c3 9 20 18 20 18 c0 0 17 -9 20 -18 c4 -14 -14 -18 -20 -6z');
+  h.setAttribute('fill','#E5484D'); h.setAttribute('class','heart'); h.style.transformBox='fill-box'; h.style.transformOrigin='50% 50%';
+  el.appendChild(h); setTimeout(()=>h.remove(),1000);
+  if(navigator.vibrate) try{ navigator.vibrate(10); }catch(x){}
+});
 
 /* ========== render root ========== */
 function applyChrome(){
