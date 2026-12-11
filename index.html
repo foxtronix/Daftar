@@ -41,23 +41,26 @@ header.top .brand b{font-family:"Space Grotesk",sans-serif;font-size:20px}
 header.top .brand small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
 .stack{display:flex;flex-direction:column;gap:12px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;align-content:flex-start}
 .grow{flex:1;min-width:0}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .sec{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .sec>h2{font-size:18px;display:flex;align-items:center;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:44px;flex:0 0 auto;white-space:nowrap;-webkit-appearance:none;appearance:none;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:600}
 .btn.pri{background:var(--teal);border-color:var(--teal);color:#06231F}
 [data-theme="light"] .btn.pri{color:#fff}
 .btn.danger{color:var(--red2);border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
 .btn.ghost{background:transparent}
-.btn.sm{min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
+.btn.sm{height:36px;min-height:36px;padding:0 12px;font-size:14px;border-radius:10px}
 .btn:disabled{opacity:.5;cursor:default}
 .iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);display:inline-flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
 label.f{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px}
 label.f span.optl{color:var(--muted);font-weight:400}
-input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);outline:none}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:start}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:start;min-height:1.4em}
+label.f{min-width:0}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{min-width:0;width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);outline:none}
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--teal)}
 input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card2);padding:4px;flex-shrink:0}
@@ -164,7 +167,7 @@ nav.bottom button.add svg{background:var(--teal);color:#06231F;border-radius:12p
 .toast .tact{margin-inline-start:12px;background:none;border:0;color:var(--teal);font-weight:700;text-decoration:underline;min-height:32px}
 .blk{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .blk.dragging{opacity:.3}
-.ghost{position:fixed;z-index:100;pointer-events:none;opacity:.9;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:scale(1.04)}
+.dragghost{position:fixed;z-index:100;pointer-events:none;opacity:.9;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:scale(1.04)}
 .wk .c.drop{background:color-mix(in srgb,var(--teal) 35%,transparent);outline:2px dashed var(--teal2);outline-offset:-2px}
 .wk.paint .bcell{touch-action:none}
 .bcell{-webkit-user-select:none;user-select:none}
@@ -290,7 +293,7 @@ const PDFJS_W = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.work
 /* ========== state ========== */
 const KEY = 'daftar.v1';
 /* ===== edit these two lines when you publish a new version ===== */
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.3.1';
 /* Feedback link: put a Google Form, WhatsApp (https://wa.me/...) or email link here.
    Left empty, Daftar uses your GitHub repo's "New issue" page automatically when hosted on GitHub Pages. */
 const FEEDBACK_URL = '';
@@ -963,7 +966,7 @@ function moveBlock(id,fromD,fromS,fromE,toD,toS){
 }
 function dragStart(st){
   const b=st.b, r=b.getBoundingClientRect(), gh=b.cloneNode(true);
-  gh.className='blk ghost'; gh.style.width=r.width+'px'; gh.style.height=r.height+'px'; gh.style.left=r.left+'px'; gh.style.top=r.top+'px'; gh.style.background=b.style.background; gh.removeAttribute('data-act');
+  gh.className='blk dragghost'; gh.style.width=r.width+'px'; gh.style.height=r.height+'px'; gh.style.left=r.left+'px'; gh.style.top=r.top+'px'; gh.style.background=b.style.background; gh.removeAttribute('data-act');
   document.body.appendChild(gh); b.classList.add('dragging');
   st.gh=gh; st.ox=st.x-r.left; st.oy=st.y-r.top; st.active=true;
   const g=S.settings.grid; st.grab=Math.max(0,Math.floor(st.oy/(r.height/((+b.dataset.e-+b.dataset.s)/g.len))));
@@ -983,7 +986,7 @@ function dragEnd(st){
     if(st.over){ const g=S.settings.grid, d=+st.over.dataset.d, m=+st.over.dataset.m-st.grab*g.len; moveBlock(st.b.dataset.id,+st.b.dataset.d,+st.b.dataset.s,+st.b.dataset.e,d,Math.max(g.start,m)); } }
 }
 document.addEventListener('touchstart',e=>{
-  const b=e.target.closest('.blk'); if(!b||b.classList.contains('ghost')||e.touches.length>1) return;
+  const b=e.target.closest('.blk'); if(!b||b.classList.contains('dragghost')||e.touches.length>1) return;
   const tp=e.touches[0], st={b,x:tp.clientX,y:tp.clientY,active:false};
   st.timer=setTimeout(()=>{ if(dragState.cur===st) dragStart(st); },350); dragState.cur=st;
 },{passive:true});
@@ -998,7 +1001,7 @@ document.addEventListener('contextmenu',e=>{ if(e.target.closest('.blk')) e.prev
 /* mouse */
 document.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='mouse'||e.button!==0) return;
-  const b=e.target.closest('.blk'); if(!b||b.classList.contains('ghost')) return;
+  const b=e.target.closest('.blk'); if(!b||b.classList.contains('dragghost')) return;
   dragState.cur={b,x:e.clientX,y:e.clientY,active:false,mouse:true};
 });
 /* painting the builder grid: press a cell, then slide across others */
