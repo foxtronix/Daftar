@@ -161,6 +161,17 @@ svg.cat{cursor:pointer;overflow:visible}
 .wk .h{position:sticky;top:0;background:var(--card);padding:8px 4px;text-align:center;font-size:12px;font-weight:700;border-bottom:1px solid var(--line);z-index:2}
 .wk .h small{display:block;font-weight:500;color:var(--muted)}
 .wk .h.today{color:var(--teal2)}
+.wk .t.due{border-top:1px solid var(--line);padding-top:8px;font-weight:600}
+.wk .duec{border-top:1px solid var(--line);border-inline-start:1px solid var(--line);padding:4px 3px;display:flex;flex-direction:column;gap:3px;min-height:34px;min-width:0}
+.wk .duec.today{background:color-mix(in srgb,var(--teal) 6%,transparent)}
+.wchip{display:flex;flex-direction:column;gap:1px;width:100%;text-align:start;border:0;border-radius:6px;padding:4px 5px;font-size:10.5px;line-height:1.2;color:var(--text);background:color-mix(in srgb,var(--teal) 22%,var(--card2));min-height:28px;overflow:hidden}
+.wchip .wt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.wchip small{font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wchip.ex{background:color-mix(in srgb,#9887ef 38%,var(--card2))}
+.wchip.st{background:var(--card2);color:var(--muted)}
+.wchip.urg{box-shadow:inset 0 0 0 1.5px var(--red)}
+.wchip i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-inline-end:4px;vertical-align:1px}
+.wmore{font-size:10px;color:var(--muted);padding-inline-start:4px}
 .wk .h .evdot{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--amber);color:var(--ink);font-size:11px;margin-top:2px}
 .wk .t{font-size:10px;color:var(--muted);padding:4px 4px 0;text-align:center;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .wk .c{border-top:1px solid var(--line);border-inline-start:1px solid var(--line)}
@@ -260,6 +271,20 @@ table.tv td.n,table.tv th.n{text-align:end;font-variant-numeric:tabular-nums}
   .rep[data-rt="dark"]{box-shadow:0 0 0 100vmax var(--bg)}
   svg.cat .bob,svg.cat *{animation:none!important}
 }
+.fold{border-radius:14px;background:var(--card);margin-top:10px}
+.fold>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:48px;cursor:pointer;font-weight:600;color:var(--text)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .chev{display:inline-flex;transition:transform .2s;color:var(--muted)}
+[dir="rtl"] .fold>summary .chev{transform:scaleX(-1)}
+.fold[open]>summary .chev{transform:rotate(90deg)}
+[dir="rtl"] .fold[open]>summary .chev{transform:scaleX(-1) rotate(90deg)}
+.fold>.fbody{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.fold.big>summary{font-size:17px}
+.tip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--teal) 12%,var(--card));font-size:13px;margin:8px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 4px;padding-bottom:2px}
+.tabs button{flex:1 0 auto;min-height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--text);font-weight:500;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#06231F}
+[data-theme="light"] .tabs button[aria-selected="true"]{color:#fff}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -270,7 +295,7 @@ table.tv td.n,table.tv th.n{text-align:end;font-variant-numeric:tabular-nums}
 /* ========== i18n ========== */
 const T = {
 en:{
-"waMsg":"Daftar feedback (v{v}). Problem or idea:","report":"Semester report","reportBtn":"Semester report (PDF)","savePdf":"Save as PDF","reportHint":"In the print window, choose \"Save as PDF\". On iPhone, tap the Share icon in the print window, then \"Save to Files\".","repDark":"Dark (screen)","repLight":"Light (print)","madeOn":"Made on {d}","tasksOpen":"Open tasks","tasksDone":"Finished tasks","absTotal":"Absences","due30":"Due in the next 30 days","nothing30":"Nothing due in the next 30 days.","absDates":"Absent on","noClasses":"No classes","repSubjects":"Subjects","gradeLbl":"Grade","absLbl":"Absences","marksChart":"Marks so far","passLine":"Pass {n}%","workload":"Due in the next 14 days","wlExams":"Exams & quizzes","wlTasks":"Other tasks","showTable":"Show as table","dueN":"{n} due","dayCol":"Day","total":"Total","noLoad":"Nothing due in the next 14 days.","noMark":"no marks yet","gaugeClasses":"{d} of {n} classes done today","weekTasks":"{d} of {n} tasks done this week","noTasksWeek":"No tasks due this week","version":"Version {v}","feedback":"Report a problem or idea","about":"About","demoTry":"Try with sample data","demoBanner":"Demo mode. Everything here is sample data.","demoExit":"Exit demo","share":"Share timetable","shareText":"Classmates in your group can scan this code with their phone camera, or open the link, to get the same timetable.","shareBtn":"Share with classmates","copyLink":"Copy link","copied":"Link copied","shareSend":"Send…","shareFile":"Sharing works when Daftar is opened from a website link (like GitHub Pages), not from a downloaded file.","shareSize":"{n} subjects · {c} classes","importTitle":"Import a shared timetable?","importText":"Someone shared a timetable with {n} subjects and {c} classes. It replaces your weekly timetable. Your grades, attendance and tasks stay as they are.","importYes":"Import timetable","imported":"Timetable imported","importBad":"This share link is broken or incomplete.","newVersion":"A new version of Daftar is available.","refresh":"Refresh","updated":"Daftar is now version {v}","install":"Install app","installHint":"On iPhone, tap Share, then \"Add to Home Screen\".","installed":"Installed","dragTip":"Tip: hold a class, then drag it to move it.","paintTip":"Tip: you can also drag your finger across cells to fill them.","moved":"Class moved","undo":"Undo","reminders":"Phone reminders","remNote":"Reminders go into your phone calendar, so they work even when Daftar is closed. If you change your timetable later, delete the old Daftar events and add them again.","remDayStart":"Start of day","remDayEnd":"End of day","remClassStart":"Before each class","remClassEnd":"When each class ends","remBefore":"Minutes before","remAdd":"Add reminders to phone calendar","remNone":"Turn on at least one reminder and set up your timetable first","remMorning":"☀️ Today: {list}","remMorningNone":"☀️ Daftar: check your day","remEvening":"🌙 Daftar: check what is due tomorrow","remEnded":"{c} has ended","remSoon":"{c} starts soon","remDone":"Calendar file ready: {n} repeating events","subjects":"Subjects","study":"Study session","openSubject":"Open subject","markAbsent":"Mark absent","absentSaved":"Absence recorded","classesWeek":"Weekly classes","events":"Tasks","grades":"Grades","attendance":"Attendance","component":"Item","weight":"Weight %","score":"Your mark","outOf":"Out of","addItem":"Add item","readOutline":"Read from course outline","outlineReading":"Reading the outline… {p}%","outlineFound":"Found {n} items. Check the names and weights above.","outlineNone":"Couldn't find marks like \"Quiz 10%\". Add the items by hand.","passMark":"Pass mark %","target":"My goal %","credits":"Credit hours","current":"Current average","earned":"Points earned","maxPossible":"Best possible","needPass":"To pass: {n}% on the remaining {w}%","needTarget":"For your goal: {n}% on the remaining {w}%","passed":"Pass mark reached","goalReached":"Goal reached","cantReach":"not reachable with the remaining marks","noGrades":"Add the mark breakdown, then enter your marks as you get them.","weightsSum":"Weights add up to {n}%","absLimit":"Absences allowed","absLimitPh":"e.g. 6","absCount":"{n} of {l} absences used","absCountNoLimit":"{n} absences","addAbsence":"Add absence","noAbsences":"No absences yet.","setLimitHint":"Set the allowed absences to get warnings.","gradesAtt":"Grades & attendance","defAbsLimit":"Default absences allowed","studyTime":"Study session time","studyPlan":"Study plan","sessions":"Sessions","minutes":"Minutes each","makePlan":"Create study plan","rePlan":"Re-plan","planMade":"{n} study sessions added","planInfo":"{d}/{n} sessions done","planHint":"Sessions are spread over the days before, skipping holidays. Re-planning keeps finished sessions.","studyTitle":"Study: {t} ({i}/{n})","noDays":"No free days before this date","rExamNoPlan":"Exam soon, and no study plan yet","rMissedStudy":"Missed study session","gBelow":"Average {n}%, below the pass mark","gHard":"Need {n}% on the rest to pass","gOut":"Pass mark out of reach. Talk to your teacher.","aOver":"Over the absence limit ({n}/{l})","aLast":"Only {n} absence left","aSoon":"{n} absences left","noSubjects":"No subjects yet.","saveDateFirst":"Save the task with a date first","dateLbl":"Date","allSubjects":"All subjects",
+"seeAll":"See all ({n})","showLess":"Show less","firstTask":"No tasks yet. Add your first assignment or exam.","addFirst":"Add a task","moreOpts":"More options","gotIt":"Got it","tabOverview":"Overview","grpTimetable":"Timetable & holidays","grpWarn":"Warnings & grades","grpShare":"Sharing","firstSubjects":"No subjects yet. Set up your timetable to add them.","dueRow":"Due","moreN":"+{n} more","waMsg":"Daftar feedback (v{v}). Problem or idea:","report":"Semester report","reportBtn":"Semester report (PDF)","savePdf":"Save as PDF","reportHint":"In the print window, choose \"Save as PDF\". On iPhone, tap the Share icon in the print window, then \"Save to Files\".","repDark":"Dark (screen)","repLight":"Light (print)","madeOn":"Made on {d}","tasksOpen":"Open tasks","tasksDone":"Finished tasks","absTotal":"Absences","due30":"Due in the next 30 days","nothing30":"Nothing due in the next 30 days.","absDates":"Absent on","noClasses":"No classes","repSubjects":"Subjects","gradeLbl":"Grade","absLbl":"Absences","marksChart":"Marks so far","passLine":"Pass {n}%","workload":"Due in the next 14 days","wlExams":"Exams & quizzes","wlTasks":"Other tasks","showTable":"Show as table","dueN":"{n} due","dayCol":"Day","total":"Total","noLoad":"Nothing due in the next 14 days.","noMark":"no marks yet","gaugeClasses":"{d} of {n} classes done today","weekTasks":"{d} of {n} tasks done this week","noTasksWeek":"No tasks due this week","version":"Version {v}","feedback":"Report a problem or idea","about":"About","demoTry":"Try with sample data","demoBanner":"Demo mode. Everything here is sample data.","demoExit":"Exit demo","share":"Share timetable","shareText":"Classmates in your group can scan this code with their phone camera, or open the link, to get the same timetable.","shareBtn":"Share with classmates","copyLink":"Copy link","copied":"Link copied","shareSend":"Send…","shareFile":"Sharing works when Daftar is opened from a website link (like GitHub Pages), not from a downloaded file.","shareSize":"{n} subjects · {c} classes","importTitle":"Import a shared timetable?","importText":"Someone shared a timetable with {n} subjects and {c} classes. It replaces your weekly timetable. Your grades, attendance and tasks stay as they are.","importYes":"Import timetable","imported":"Timetable imported","importBad":"This share link is broken or incomplete.","newVersion":"A new version of Daftar is available.","refresh":"Refresh","updated":"Daftar is now version {v}","install":"Install app","installHint":"On iPhone, tap Share, then \"Add to Home Screen\".","installed":"Installed","dragTip":"Tip: hold a class, then drag it to move it.","paintTip":"Tip: you can also drag your finger across cells to fill them.","moved":"Class moved","undo":"Undo","reminders":"Phone reminders","remNote":"Reminders go into your phone calendar, so they work even when Daftar is closed. If you change your timetable later, delete the old Daftar events and add them again.","remDayStart":"Start of day","remDayEnd":"End of day","remClassStart":"Before each class","remClassEnd":"When each class ends","remBefore":"Minutes before","remAdd":"Add reminders to phone calendar","remNone":"Turn on at least one reminder and set up your timetable first","remMorning":"☀️ Today: {list}","remMorningNone":"☀️ Daftar: check your day","remEvening":"🌙 Daftar: check what is due tomorrow","remEnded":"{c} has ended","remSoon":"{c} starts soon","remDone":"Calendar file ready: {n} repeating events","subjects":"Subjects","study":"Study session","openSubject":"Open subject","markAbsent":"Mark absent","absentSaved":"Absence recorded","classesWeek":"Weekly classes","events":"Tasks","grades":"Grades","attendance":"Attendance","component":"Item","weight":"Weight %","score":"Your mark","outOf":"Out of","addItem":"Add item","readOutline":"Read from course outline","outlineReading":"Reading the outline… {p}%","outlineFound":"Found {n} items. Check the names and weights above.","outlineNone":"Couldn't find marks like \"Quiz 10%\". Add the items by hand.","passMark":"Pass mark %","target":"My goal %","credits":"Credit hours","current":"Current average","earned":"Points earned","maxPossible":"Best possible","needPass":"To pass: {n}% on the remaining {w}%","needTarget":"For your goal: {n}% on the remaining {w}%","passed":"Pass mark reached","goalReached":"Goal reached","cantReach":"not reachable with the remaining marks","noGrades":"Add the mark breakdown, then enter your marks as you get them.","weightsSum":"Weights add up to {n}%","absLimit":"Absences allowed","absLimitPh":"e.g. 6","absCount":"{n} of {l} absences used","absCountNoLimit":"{n} absences","addAbsence":"Add absence","noAbsences":"No absences yet.","setLimitHint":"Set the allowed absences to get warnings.","gradesAtt":"Grades & attendance","defAbsLimit":"Default absences allowed","studyTime":"Study session time","studyPlan":"Study plan","sessions":"Sessions","minutes":"Minutes each","makePlan":"Create study plan","rePlan":"Re-plan","planMade":"{n} study sessions added","planInfo":"{d}/{n} sessions done","planHint":"Sessions are spread over the days before, skipping holidays. Re-planning keeps finished sessions.","studyTitle":"Study: {t} ({i}/{n})","noDays":"No free days before this date","rExamNoPlan":"Exam soon, and no study plan yet","rMissedStudy":"Missed study session","gBelow":"Average {n}%, below the pass mark","gHard":"Need {n}% on the rest to pass","gOut":"Pass mark out of reach. Talk to your teacher.","aOver":"Over the absence limit ({n}/{l})","aLast":"Only {n} absence left","aSoon":"{n} absences left","noSubjects":"No subjects yet.","saveDateFirst":"Save the task with a date first","dateLbl":"Date","allSubjects":"All subjects",
 appName:'Daftar',tagline:'Your study planner',home:'Home',week:'Week',add:'Add',settings:'Settings',
 welcome:'Welcome to Daftar',welcomeText:"Set up your semester in 3 quick steps. Everything stays on this device.",
 language:'Language',college:'College / University',collegePh:'Your college or university name',semesterName:'Semester name',semesterPh:'e.g. Semester 1, 2026–2027',
@@ -312,7 +337,7 @@ noTT:'No timetable yet.',setupTT:'Set up timetable',noEvCourse:"No tasks for thi
 nothingExport:'Nothing with a date to export',am:'AM',pm:'PM',items:'{d}/{n} done'
 },
 ar:{
-"waMsg":"ملاحظة على دفتر (الإصدار {v}). مشكلة أو فكرة:","report":"تقرير الفصل","reportBtn":"تقرير الفصل (PDF)","savePdf":"حفظ كملف PDF","reportHint":"في نافذة الطباعة اختر \"حفظ كملف PDF\". على الآيفون اضغط أيقونة المشاركة في نافذة الطباعة ثم \"حفظ في الملفات\".","repDark":"داكن (للشاشة)","repLight":"فاتح (للطباعة)","madeOn":"أُنشئ في {d}","tasksOpen":"مهام مفتوحة","tasksDone":"مهام منجزة","absTotal":"الغياب","due30":"المستحق خلال 30 يوماً","nothing30":"لا شيء مستحق خلال 30 يوماً.","absDates":"أيام الغياب","noClasses":"لا محاضرات","repSubjects":"المواد","gradeLbl":"الدرجة","absLbl":"الغياب","marksChart":"الدرجات حتى الآن","passLine":"النجاح {n}٪","workload":"المستحق خلال 14 يوماً","wlExams":"الاختبارات","wlTasks":"مهام أخرى","showTable":"عرض كجدول","dueN":"{n} مستحق","dayCol":"اليوم","total":"المجموع","noLoad":"لا شيء مستحق خلال 14 يوماً.","noMark":"لا درجات بعد","gaugeClasses":"أنهيت {d} من {n} محاضرات اليوم","weekTasks":"أنجزت {d} من {n} مهام هذا الأسبوع","noTasksWeek":"لا مهام مستحقة هذا الأسبوع","version":"الإصدار {v}","feedback":"الإبلاغ عن مشكلة أو فكرة","about":"حول","demoTry":"جرّب ببيانات تجريبية","demoBanner":"وضع التجربة. كل ما تراه هنا بيانات تجريبية.","demoExit":"الخروج من التجربة","share":"مشاركة الجدول","shareText":"يمكن لزملائك في نفس الشعبة مسح هذا الرمز بكاميرا الهاتف، أو فتح الرابط، للحصول على نفس الجدول.","shareBtn":"مشاركة مع الزملاء","copyLink":"نسخ الرابط","copied":"تم نسخ الرابط","shareSend":"إرسال…","shareFile":"المشاركة تعمل عند فتح دفتر من رابط موقع (مثل GitHub Pages)، وليس من ملف محمّل.","shareSize":"{n} مواد · {c} محاضرة","importTitle":"استيراد جدول مُشارك؟","importText":"شارك أحدهم جدولاً فيه {n} مواد و{c} محاضرة. سيحل محل جدولك الأسبوعي، وتبقى درجاتك وحضورك ومهامك كما هي.","importYes":"استيراد الجدول","imported":"تم استيراد الجدول","importBad":"رابط المشاركة تالف أو غير مكتمل.","newVersion":"يتوفر إصدار جديد من دفتر.","refresh":"تحديث","updated":"دفتر الآن على الإصدار {v}","install":"تثبيت التطبيق","installHint":"على الآيفون: اضغط مشاركة ثم \"إضافة إلى الشاشة الرئيسية\".","installed":"مثبّت","dragTip":"نصيحة: اضغط مطولاً على المحاضرة ثم اسحبها لنقلها.","paintTip":"نصيحة: يمكنك أيضاً سحب إصبعك على الخانات لتعبئتها.","moved":"تم نقل المحاضرة","undo":"تراجع","reminders":"تذكيرات الهاتف","remNote":"تُضاف التذكيرات إلى تقويم هاتفك، لذا تعمل حتى لو كان دفتر مغلقاً. إذا غيّرت جدولك لاحقاً، احذف أحداث دفتر القديمة وأضفها مرة أخرى.","remDayStart":"بداية اليوم","remDayEnd":"نهاية اليوم","remClassStart":"قبل كل محاضرة","remClassEnd":"عند انتهاء كل محاضرة","remBefore":"دقائق قبل","remAdd":"إضافة التذكيرات لتقويم الهاتف","remNone":"فعّل تذكيراً واحداً على الأقل وجهّز جدولك أولاً","remMorning":"☀️ اليوم: {list}","remMorningNone":"☀️ دفتر: راجع يومك","remEvening":"🌙 دفتر: راجع ما هو مطلوب غداً","remEnded":"انتهت محاضرة {c}","remSoon":"محاضرة {c} تبدأ قريباً","remDone":"ملف التقويم جاهز: {n} أحداث متكررة","subjects":"المواد","study":"جلسة مذاكرة","openSubject":"فتح المادة","markAbsent":"تسجيل غياب","absentSaved":"تم تسجيل الغياب","classesWeek":"المحاضرات الأسبوعية","events":"المهام","grades":"الدرجات","attendance":"الحضور","component":"البند","weight":"الوزن ٪","score":"درجتك","outOf":"من","addItem":"إضافة بند","readOutline":"قراءة من خطة المادة","outlineReading":"جارٍ قراءة الخطة… {p}٪","outlineFound":"وجدنا {n} بنود. راجع الأسماء والأوزان بالأعلى.","outlineNone":"لم نجد درجات مثل \"اختبار 10٪\". أضف البنود يدوياً.","passMark":"درجة النجاح ٪","target":"هدفي ٪","credits":"الساعات المعتمدة","current":"المعدل الحالي","earned":"النقاط المكتسبة","maxPossible":"أعلى ممكن","needPass":"للنجاح: {n}٪ في الـ{w}٪ المتبقية","needTarget":"لهدفك: {n}٪ في الـ{w}٪ المتبقية","passed":"وصلت لدرجة النجاح","goalReached":"حققت هدفك","cantReach":"غير ممكن بالدرجات المتبقية","noGrades":"أضف توزيع الدرجات، ثم أدخل درجاتك عند استلامها.","weightsSum":"مجموع الأوزان {n}٪","absLimit":"الغياب المسموح","absLimitPh":"مثال: 6","absCount":"استخدمت {n} من {l} غياب","absCountNoLimit":"{n} غياب","addAbsence":"إضافة غياب","noAbsences":"لا يوجد غياب بعد.","setLimitHint":"حدد الغياب المسموح لتصلك التنبيهات.","gradesAtt":"الدرجات والحضور","defAbsLimit":"الغياب المسموح الافتراضي","studyTime":"وقت جلسة المذاكرة","studyPlan":"خطة المذاكرة","sessions":"عدد الجلسات","minutes":"دقائق لكل جلسة","makePlan":"إنشاء خطة مذاكرة","rePlan":"إعادة التخطيط","planMade":"تمت إضافة {n} جلسات مذاكرة","planInfo":"{d}/{n} جلسات منجزة","planHint":"تُوزَّع الجلسات على الأيام السابقة مع تخطي العطل. إعادة التخطيط تحتفظ بالجلسات المنجزة.","studyTitle":"مذاكرة: {t} ({i}/{n})","noDays":"لا توجد أيام متاحة قبل هذا التاريخ","rExamNoPlan":"الاختبار قريب ولا توجد خطة مذاكرة","rMissedStudy":"جلسة مذاكرة فائتة","gBelow":"المعدل {n}٪، أقل من درجة النجاح","gHard":"تحتاج {n}٪ في الباقي للنجاح","gOut":"لا يمكن الوصول لدرجة النجاح. تحدّث مع المحاضر.","aOver":"تجاوزت حد الغياب ({n}/{l})","aLast":"متبقي {n} غياب فقط","aSoon":"متبقي {n} غياب","noSubjects":"لا توجد مواد بعد.","saveDateFirst":"احفظ المهمة بتاريخ أولاً","dateLbl":"التاريخ","allSubjects":"كل المواد",
+"seeAll":"عرض الكل ({n})","showLess":"عرض أقل","firstTask":"لا توجد مهام بعد. أضف أول واجب أو اختبار.","addFirst":"إضافة مهمة","moreOpts":"خيارات إضافية","gotIt":"فهمت","tabOverview":"نظرة عامة","grpTimetable":"الجدول والعطل","grpWarn":"التنبيهات والدرجات","grpShare":"المشاركة","firstSubjects":"لا توجد مواد بعد. جهّز جدولك لإضافتها.","dueRow":"مستحق","moreN":"+{n} أخرى","waMsg":"ملاحظة على دفتر (الإصدار {v}). مشكلة أو فكرة:","report":"تقرير الفصل","reportBtn":"تقرير الفصل (PDF)","savePdf":"حفظ كملف PDF","reportHint":"في نافذة الطباعة اختر \"حفظ كملف PDF\". على الآيفون اضغط أيقونة المشاركة في نافذة الطباعة ثم \"حفظ في الملفات\".","repDark":"داكن (للشاشة)","repLight":"فاتح (للطباعة)","madeOn":"أُنشئ في {d}","tasksOpen":"مهام مفتوحة","tasksDone":"مهام منجزة","absTotal":"الغياب","due30":"المستحق خلال 30 يوماً","nothing30":"لا شيء مستحق خلال 30 يوماً.","absDates":"أيام الغياب","noClasses":"لا محاضرات","repSubjects":"المواد","gradeLbl":"الدرجة","absLbl":"الغياب","marksChart":"الدرجات حتى الآن","passLine":"النجاح {n}٪","workload":"المستحق خلال 14 يوماً","wlExams":"الاختبارات","wlTasks":"مهام أخرى","showTable":"عرض كجدول","dueN":"{n} مستحق","dayCol":"اليوم","total":"المجموع","noLoad":"لا شيء مستحق خلال 14 يوماً.","noMark":"لا درجات بعد","gaugeClasses":"أنهيت {d} من {n} محاضرات اليوم","weekTasks":"أنجزت {d} من {n} مهام هذا الأسبوع","noTasksWeek":"لا مهام مستحقة هذا الأسبوع","version":"الإصدار {v}","feedback":"الإبلاغ عن مشكلة أو فكرة","about":"حول","demoTry":"جرّب ببيانات تجريبية","demoBanner":"وضع التجربة. كل ما تراه هنا بيانات تجريبية.","demoExit":"الخروج من التجربة","share":"مشاركة الجدول","shareText":"يمكن لزملائك في نفس الشعبة مسح هذا الرمز بكاميرا الهاتف، أو فتح الرابط، للحصول على نفس الجدول.","shareBtn":"مشاركة مع الزملاء","copyLink":"نسخ الرابط","copied":"تم نسخ الرابط","shareSend":"إرسال…","shareFile":"المشاركة تعمل عند فتح دفتر من رابط موقع (مثل GitHub Pages)، وليس من ملف محمّل.","shareSize":"{n} مواد · {c} محاضرة","importTitle":"استيراد جدول مُشارك؟","importText":"شارك أحدهم جدولاً فيه {n} مواد و{c} محاضرة. سيحل محل جدولك الأسبوعي، وتبقى درجاتك وحضورك ومهامك كما هي.","importYes":"استيراد الجدول","imported":"تم استيراد الجدول","importBad":"رابط المشاركة تالف أو غير مكتمل.","newVersion":"يتوفر إصدار جديد من دفتر.","refresh":"تحديث","updated":"دفتر الآن على الإصدار {v}","install":"تثبيت التطبيق","installHint":"على الآيفون: اضغط مشاركة ثم \"إضافة إلى الشاشة الرئيسية\".","installed":"مثبّت","dragTip":"نصيحة: اضغط مطولاً على المحاضرة ثم اسحبها لنقلها.","paintTip":"نصيحة: يمكنك أيضاً سحب إصبعك على الخانات لتعبئتها.","moved":"تم نقل المحاضرة","undo":"تراجع","reminders":"تذكيرات الهاتف","remNote":"تُضاف التذكيرات إلى تقويم هاتفك، لذا تعمل حتى لو كان دفتر مغلقاً. إذا غيّرت جدولك لاحقاً، احذف أحداث دفتر القديمة وأضفها مرة أخرى.","remDayStart":"بداية اليوم","remDayEnd":"نهاية اليوم","remClassStart":"قبل كل محاضرة","remClassEnd":"عند انتهاء كل محاضرة","remBefore":"دقائق قبل","remAdd":"إضافة التذكيرات لتقويم الهاتف","remNone":"فعّل تذكيراً واحداً على الأقل وجهّز جدولك أولاً","remMorning":"☀️ اليوم: {list}","remMorningNone":"☀️ دفتر: راجع يومك","remEvening":"🌙 دفتر: راجع ما هو مطلوب غداً","remEnded":"انتهت محاضرة {c}","remSoon":"محاضرة {c} تبدأ قريباً","remDone":"ملف التقويم جاهز: {n} أحداث متكررة","subjects":"المواد","study":"جلسة مذاكرة","openSubject":"فتح المادة","markAbsent":"تسجيل غياب","absentSaved":"تم تسجيل الغياب","classesWeek":"المحاضرات الأسبوعية","events":"المهام","grades":"الدرجات","attendance":"الحضور","component":"البند","weight":"الوزن ٪","score":"درجتك","outOf":"من","addItem":"إضافة بند","readOutline":"قراءة من خطة المادة","outlineReading":"جارٍ قراءة الخطة… {p}٪","outlineFound":"وجدنا {n} بنود. راجع الأسماء والأوزان بالأعلى.","outlineNone":"لم نجد درجات مثل \"اختبار 10٪\". أضف البنود يدوياً.","passMark":"درجة النجاح ٪","target":"هدفي ٪","credits":"الساعات المعتمدة","current":"المعدل الحالي","earned":"النقاط المكتسبة","maxPossible":"أعلى ممكن","needPass":"للنجاح: {n}٪ في الـ{w}٪ المتبقية","needTarget":"لهدفك: {n}٪ في الـ{w}٪ المتبقية","passed":"وصلت لدرجة النجاح","goalReached":"حققت هدفك","cantReach":"غير ممكن بالدرجات المتبقية","noGrades":"أضف توزيع الدرجات، ثم أدخل درجاتك عند استلامها.","weightsSum":"مجموع الأوزان {n}٪","absLimit":"الغياب المسموح","absLimitPh":"مثال: 6","absCount":"استخدمت {n} من {l} غياب","absCountNoLimit":"{n} غياب","addAbsence":"إضافة غياب","noAbsences":"لا يوجد غياب بعد.","setLimitHint":"حدد الغياب المسموح لتصلك التنبيهات.","gradesAtt":"الدرجات والحضور","defAbsLimit":"الغياب المسموح الافتراضي","studyTime":"وقت جلسة المذاكرة","studyPlan":"خطة المذاكرة","sessions":"عدد الجلسات","minutes":"دقائق لكل جلسة","makePlan":"إنشاء خطة مذاكرة","rePlan":"إعادة التخطيط","planMade":"تمت إضافة {n} جلسات مذاكرة","planInfo":"{d}/{n} جلسات منجزة","planHint":"تُوزَّع الجلسات على الأيام السابقة مع تخطي العطل. إعادة التخطيط تحتفظ بالجلسات المنجزة.","studyTitle":"مذاكرة: {t} ({i}/{n})","noDays":"لا توجد أيام متاحة قبل هذا التاريخ","rExamNoPlan":"الاختبار قريب ولا توجد خطة مذاكرة","rMissedStudy":"جلسة مذاكرة فائتة","gBelow":"المعدل {n}٪، أقل من درجة النجاح","gHard":"تحتاج {n}٪ في الباقي للنجاح","gOut":"لا يمكن الوصول لدرجة النجاح. تحدّث مع المحاضر.","aOver":"تجاوزت حد الغياب ({n}/{l})","aLast":"متبقي {n} غياب فقط","aSoon":"متبقي {n} غياب","noSubjects":"لا توجد مواد بعد.","saveDateFirst":"احفظ المهمة بتاريخ أولاً","dateLbl":"التاريخ","allSubjects":"كل المواد",
 appName:'دفتر',tagline:'مخطط دراستك',home:'الرئيسية',week:'الأسبوع',add:'إضافة',settings:'الإعدادات',
 welcome:'أهلاً بك في دفتر',welcomeText:'لنجهّز فصلك الدراسي في ٣ خطوات سريعة. كل البيانات تبقى على هذا الجهاز.',
 language:'اللغة',college:'الكلية / الجامعة',collegePh:'اسم كليتك أو جامعتك',semesterName:'اسم الفصل',semesterPh:'مثال: الفصل الأول ٢٠٢٦–٢٠٢٧',
@@ -365,7 +390,7 @@ const PDFJS_W = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.work
 /* ========== state ========== */
 const KEY = 'daftar.v1';
 /* ===== edit these two lines when you publish a new version ===== */
-const APP_VERSION = '0.4.5';
+const APP_VERSION = '0.5.0';
 /* Feedback link: put a Google Form, WhatsApp (https://wa.me/...) or email link here.
    Left empty, Daftar uses your GitHub repo's "New issue" page automatically when hosted on GitHub Pages. */
 const FEEDBACK_URL = 'https://wa.me/96893296226';
@@ -396,7 +421,7 @@ function normCourse(c){ if(!SAFE_ID.test(String(c.id))) c.id=uid(); if(!HEX.test
 function load(){ try{ const raw = localStorage.getItem(KEY); return merge(defaults(), raw?JSON.parse(raw):null); }catch(e){ return defaults(); } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 let S = load();
-const ui = {repTheme:'dark',view:'home',step:0,ttMode:null,ocr:{busy:false,p:0,msg:'',kind:''},brush:null,weekOffset:0,editId:null,modal:null,showDone:false};
+const ui = {repTheme:'dark',view:'home',step:0,ttMode:null,ocr:{busy:false,p:0,msg:'',kind:''},brush:null,weekOffset:0,editId:null,modal:null,showDone:false,open:{},subjTab:'overview'};
 
 /* ========== helpers ========== */
 const $ = s => document.querySelector(s);
@@ -593,7 +618,7 @@ function gridBuilder(){
   S.courses.forEach(c=>{ h+='<button class="chip'+(ui.brush===c.id?' sel':'')+'" style="background:'+esc(c.color)+'" data-act="brush" data-id="'+c.id+'" aria-pressed="'+(ui.brush===c.id)+'">'+esc(c.code||c.name||'?')+'</button>'; });
   h+='<button class="chip erase'+(ui.brush==='erase'?' sel':'')+'" data-act="brush" data-id="erase" aria-pressed="'+(ui.brush==='erase')+'">'+esc(t('eraser'))+'</button></div>';
   const days=orderedDays(false), times=slotTimes();
-  h+='<p class="muted small" style="margin:0">'+esc(t('paintTip'))+'</p><div class="wkwrap"><div class="wk'+(ui.brush?' paint':'')+'" style="grid-template-columns:46px repeat('+days.length+',minmax(54px,1fr))">';
+  h+=tipOnce('paint',t('paintTip'))+'<div class="wkwrap"><div class="wk'+(ui.brush?' paint':'')+'" style="grid-template-columns:46px repeat('+days.length+',minmax(54px,1fr))">';
   h+='<div class="h"></div>'+days.map(d=>'<div class="h">'+esc(DAYS_S[L][d])+'</div>').join('');
   times.forEach(m=>{
     h+='<div class="t">'+esc(fmtTime(m))+'</div>';
@@ -610,7 +635,7 @@ function holidaysEditor(){
   });
   h+='<div class="card stack"><label class="f">'+esc(t('holidayName'))+'<input type="text" id="holName" placeholder="'+esc(t('holidayPh'))+'"></label>'+
      '<div class="grid2"><label class="f">'+esc(t('from'))+'<input type="date" id="holFrom"></label><label class="f">'+esc(t('to'))+' <input type="date" id="holTo"></label></div>'+
-     '<div class="row"><button class="btn pri" data-act="addHol">'+esc(t('addHoliday'))+'</button>'+
+     '<div class="row"><button class="btn" data-act="addHol">'+esc(t('addHoliday'))+'</button>'+
      '<label class="btn">'+esc(t('importHolCsv'))+'<input type="file" accept=".csv,text/csv" data-file="hcsv" class="sr"></label>'+
      '<button class="btn ghost" data-act="holTemplate">'+esc(t('holTemplate'))+'</button></div></div></div>';
   return h;
@@ -724,7 +749,7 @@ function viewHome(){
   let h='<div class="stack">'+heroHTML(al)+'</div>';
   if(al.length){
     h+='<div class="sec watch"><h2 class="lvl-red">'+I.warn+esc(t('watchOut'))+'</h2>';
-    al.forEach(x=>{ h+=alertItem(x); });
+    h+=capList('homeAlerts',al,3,alertItem);
     h+='</div>';
   }
   const d=new Date().getDay(), hol=holidayOn(dstr(new Date()));
@@ -738,10 +763,11 @@ function viewHome(){
   const up=S.events.filter(e=>!e.done&&e.date&&!alertIds.has(e.id)&&(e.type!=='study'||daysUntil(e.date)<=2)).sort((x,y)=>dueDate(x)-dueDate(y));
   const nd=S.events.filter(e=>!e.done&&!e.date), dn=S.events.filter(e=>e.done);
   h+='<div class="sec"><h2>'+esc(t('whatsNext'))+'</h2>';
-  if(!up.length&&!nd.length&&!al.length) h+='<div class="empty">'+esc(t('noUpcoming'))+'</div>';
-  up.forEach(e=>h+=evItem(e));
-  if(nd.length){ h+='<h3 class="muted" style="font-size:14px;margin-top:6px">'+esc(t('noDate'))+'</h3>'; nd.forEach(e=>h+=evItem(e)); }
-  if(dn.length){ h+='<details'+(ui.showDone?' open':'')+' data-det="done"><summary>'+esc(t('completed',{n:dn.length}))+'</summary><div class="stack">'+dn.sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(e=>evItem(e)).join('')+'</div></details>'; }
+  if(!S.events.length) h+='<div class="empty stack" style="align-items:center">'+esc(t('firstTask'))+'<button class="btn pri" data-act="go" data-v="add">'+I.add+esc(t('addFirst'))+'</button></div>';
+  else if(!up.length&&!nd.length&&!al.length) h+='<div class="empty">'+esc(t('noUpcoming'))+'</div>';
+  h+=capList('homeNext',up,3,e=>evItem(e));
+  if(nd.length) h+=fold('noDate',esc(t('noDate'))+' ('+nd.length+')','<div class="stack">'+nd.map(e=>evItem(e)).join('')+'</div>',false);
+  if(dn.length) h+=fold('done',esc(t('completed',{n:dn.length})),'<div class="stack">'+dn.sort((x,y)=>(y.date||'').localeCompare(x.date||'')).map(e=>evItem(e)).join('')+'</div>',false);
   h+='</div>';
   return h;
 }
@@ -756,29 +782,38 @@ function viewWeek(){
     '<button class="iconbtn" data-act="wk" data-n="1" aria-label="'+esc(t('nextWeek'))+'">'+(L==='ar'?I.left:I.right)+'</button></div>';
   if(!S.courses.length) h+='<div class="empty">'+esc(t('noTT'))+' <button class="btn sm" data-act="go" data-v="editTT">'+esc(t('setupTT'))+'</button></div>';
   const rowH=g.len===30?30:54;
-  h+='<div class="wkwrap"><div class="wk" style="grid-template-columns:46px repeat('+days.length+',minmax(54px,1fr));grid-template-rows:auto repeat('+times.length+','+rowH+'px)">';
+  h+='<div class="wkwrap"><div class="wk" style="grid-template-columns:46px repeat('+days.length+',minmax(54px,1fr));grid-template-rows:auto auto repeat('+times.length+','+rowH+'px)">';
   h+='<div class="h" style="grid-row:1;grid-column:1"></div>';
   days.forEach((d,i)=>{
-    const ds=dateOf(d), n=S.events.filter(e=>e.date===ds&&!e.done).length;
-    h+='<div class="h'+(ds===td?' today':'')+'" style="grid-row:1;grid-column:'+(i+2)+'">'+esc(DAYS_S[L][d])+'<small>'+esc(pdate(ds).getDate())+'</small>'+(n?'<span class="evdot" aria-label="'+n+'">'+n+'</span>':'')+'</div>';
+    const ds=dateOf(d);
+    h+='<div class="h'+(ds===td?' today':'')+'" style="grid-row:1;grid-column:'+(i+2)+'">'+esc(DAYS_S[L][d])+'<small>'+esc(pdate(ds).getDate())+'</small></div>';
+  });
+  /* "Due" row: every task with a date lands on its day automatically (exams, quizzes, assignments, study sessions…) */
+  h+='<div class="t due" style="grid-row:2;grid-column:1">'+esc(t('dueRow'))+'</div>';
+  days.forEach((d,i)=>{
+    const ds=dateOf(d), list=S.events.filter(e=>e.date===ds&&!e.done).sort((x,y)=>(x.time||'99')<(y.time||'99')?-1:1), MAX=4;
+    h+='<div class="duec'+(ds===td?' today':'')+'" style="grid-row:2;grid-column:'+(i+2)+'">'+list.slice(0,MAX).map(e=>{ const c=course(e.courseId), a=alertOf(e);
+      return '<button class="wchip'+((e.type==='exam'||e.type==='quiz')?' ex':e.type==='study'?' st':'')+(a&&a.lvl==='red'?' urg':'')+'" data-act="editEv" data-id="'+e.id+'" title="'+esc(t(e.type)+': '+e.title)+'">'+
+        '<span class="wt">'+(c?'<i style="background:'+esc(c.color)+'"></i>':'')+esc(e.title)+'</span>'+(e.time?'<small>'+esc(fmtHM(e.time))+'</small>':'')+'</button>'; }).join('')+
+      (list.length>MAX?'<span class="wmore">'+esc(t('moreN',{n:list.length-MAX}))+'</span>':'')+'</div>';
   });
   times.forEach((m,r)=>{
-    h+='<div class="t" style="grid-row:'+(r+2)+';grid-column:1">'+esc(fmtTime(m))+'</div>';
-    days.forEach((d,i)=>{ const ds=dateOf(d); h+='<div class="c'+(ds===td?' today':'')+(holidayOn(ds)?' hol':'')+'" data-d="'+d+'" data-m="'+m+'" style="grid-row:'+(r+2)+';grid-column:'+(i+2)+'"></div>'; });
+    h+='<div class="t" style="grid-row:'+(r+3)+';grid-column:1">'+esc(fmtTime(m))+'</div>';
+    days.forEach((d,i)=>{ const ds=dateOf(d); h+='<div class="c'+(ds===td?' today':'')+(holidayOn(ds)?' hol':'')+'" data-d="'+d+'" data-m="'+m+'" style="grid-row:'+(r+3)+';grid-column:'+(i+2)+'"></div>'; });
   });
   days.forEach((d,i)=>{
     const ds=dateOf(d), hol=holidayOn(ds);
-    if(hol){ h+='<div class="holtag" style="grid-row:2 / span '+times.length+';grid-column:'+(i+2)+'">'+esc(hol.name)+'</div>'; return; }
+    if(hol){ h+='<div class="holtag" style="grid-row:3 / span '+times.length+';grid-column:'+(i+2)+'">'+esc(hol.name)+'</div>'; return; }
     blocksForDay(d).forEach(b=>{
       const cur=ds===td&&b.start<=nowM&&nowM<b.end;
-      h+='<button class="blk'+(cur?' cur':'')+'" style="background:'+esc(b.c.color)+';grid-row:'+(b.idx+2)+' / span '+b.len+';grid-column:'+(i+2)+'" data-act="openBlock" data-id="'+b.c.id+'" data-d="'+d+'" data-date="'+ds+'" data-s="'+b.start+'" data-e="'+b.end+'"><b>'+esc(b.c.code||b.c.name)+'</b>'+(b.len>1?'<span>'+esc(b.c.room||b.c.name||'')+'</span>':'')+'</button>';
+      h+='<button class="blk'+(cur?' cur':'')+'" style="background:'+esc(b.c.color)+';grid-row:'+(b.idx+3)+' / span '+b.len+';grid-column:'+(i+2)+'" data-act="openBlock" data-id="'+b.c.id+'" data-d="'+d+'" data-date="'+ds+'" data-s="'+b.start+'" data-e="'+b.end+'"><b>'+esc(b.c.code||b.c.name)+'</b>'+(b.len>1?'<span>'+esc(b.c.room||b.c.name||'')+'</span>':'')+'</button>';
     });
   });
-  h+='</div></div>'+(S.courses.length?'<p class="muted small" style="margin:8px 0 0">'+esc(t('dragTip'))+'</p>':'');
+  h+='</div></div>'+(S.courses.length?tipOnce('drag',t('dragTip')):'');
   const from=dstr(ws), to=dstr(end);
   const evs=S.events.filter(e=>e.date&&e.date>=from&&e.date<=to).sort((x,y)=>dueDate(x)-dueDate(y));
-  h+=workloadChart();
-  h+='<div class="sec"><h2>'+esc(t('weekEvents'))+'</h2>'+(evs.length?evs.map(e=>{const a=alertOf(e);return evItem(e,a&&a.lvl);}).join(''):'<div class="empty">'+esc(t('noWeekEvents'))+'</div>')+'</div>';
+  h+=fold('wkList',esc(t('weekEvents'))+' ('+evs.length+')','<div class="stack">'+(evs.length?evs.map(e=>{const a=alertOf(e);return evItem(e,a&&a.lvl);}).join(''):'<div class="empty">'+esc(t('noWeekEvents'))+'</div>')+'</div>',false);
+  h+=fold('wkChart',esc(t('workload')),workloadChart(),false);
   return h;
 }
 function viewAdd(){
@@ -788,13 +823,16 @@ function viewAdd(){
   h+='<div class="f" style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px">'+esc(t('type'))+'<div class="seg">'+TYPES.map(k=>'<label><input type="radio" name="type" value="'+k+'"'+(e.type===k?' checked':'')+'><span>'+esc(t(k))+'</span></label>').join('')+'</div></div>';
   h+='<label class="f">'+esc(t('title'))+'<input type="text" name="title" value="'+esc(e.title)+'" placeholder="'+esc(t('titlePh'))+'" required></label>';
   h+='<label class="f">'+esc(t('subject'))+'<select name="courseId"><option value="">'+esc(t('none'))+'</option>'+S.courses.map(c=>'<option value="'+c.id+'"'+(c.id===e.courseId?' selected':'')+'>'+esc([c.code,c.name].filter(Boolean).join(' · '))+'</option>').join('')+'</select></label>';
-  h+='<div class="grid2"><label class="f">'+esc(t('date'))+' <span class="optl">'+esc(t('optional'))+'</span><input type="date" name="date" value="'+esc(e.date)+'"></label><label class="f">'+esc(t('time'))+' <span class="optl">'+esc(t('optional'))+'</span><input type="time" name="time" value="'+esc(e.time)+'"></label></div>';
+  h+='<label class="f">'+esc(t('date'))+' <span class="optl">'+esc(t('optional'))+'</span><input type="date" name="date" value="'+esc(e.date)+'"></label>';
+  let more='<label class="f">'+esc(t('time'))+' <span class="optl">'+esc(t('optional'))+'</span><input type="time" name="time" value="'+esc(e.time)+'"></label>';
   if(ev&&PLANNABLE.includes(ev.type)) h+=studyPlanBox(ev);
   if(ev&&ev.checklist.length){
-    h+='<div class="stack"><b style="font-size:14px">'+esc(t('checklist'))+'</b><div class="clist">'+ev.checklist.map((c,i)=>'<label><input type="checkbox" data-cl="'+i+'"'+(c.done?' checked':'')+'><span>'+esc(c.t)+'</span></label>').join('')+'</div></div>';
+    more+='<div class="stack"><b style="font-size:14px">'+esc(t('checklist'))+'</b><div class="clist">'+ev.checklist.map((c,i)=>'<label><input type="checkbox" data-cl="'+i+'"'+(c.done?' checked':'')+'><span>'+esc(c.t)+'</span></label>').join('')+'</div></div>';
   }
-  h+='<label class="f">'+esc(ev&&ev.checklist.length?t('checklist')+' ✎':t('checklist'))+' <span class="optl">'+esc(t('optional'))+'</span><textarea name="checklist" placeholder="'+esc(t('checklistPh'))+'">'+esc((e.checklist||[]).map(c=>c.t).join('\n'))+'</textarea></label>';
-  h+='<label class="f">'+esc(t('notes'))+' <span class="optl">'+esc(t('optional'))+'</span><textarea name="notes">'+esc(e.notes)+'</textarea></label>';
+  more+='<label class="f">'+esc(ev&&ev.checklist.length?t('checklist')+' ✎':t('checklist'))+' <span class="optl">'+esc(t('optional'))+'</span><textarea name="checklist" placeholder="'+esc(t('checklistPh'))+'">'+esc((e.checklist||[]).map(c=>c.t).join('\n'))+'</textarea></label>';
+  more+='<label class="f">'+esc(t('notes'))+' <span class="optl">'+esc(t('optional'))+'</span><textarea name="notes">'+esc(e.notes)+'</textarea></label>';
+  if(!('addMore' in ui.open)&&ev&&(e.time||e.notes||(e.checklist||[]).length)) ui.open.addMore=true;
+  h+=fold('addMore',esc(t('moreOpts')),more,false);
   h+='<div class="row" style="justify-content:space-between;margin-top:6px"><div class="row">'+(ev?'<button type="button" class="btn danger" data-act="delEv">'+I.trash+esc(t('del'))+'</button><button type="button" class="btn" data-act="icsOne">'+I.cal+esc(t('addToCal'))+'</button>':'')+'</div>'+
      '<div class="row"><button type="button" class="btn" data-act="cancelEv">'+esc(t('cancel'))+'</button><button type="button" class="btn pri" data-act="saveEv">'+esc(t('save'))+'</button></div></div></form>';
   return h;
@@ -804,42 +842,42 @@ function viewSettings(){
   const seg=(name,opts,val)=>'<div class="seg">'+opts.map(([v,l])=>'<label><input type="radio" name="'+name+'" value="'+v+'" data-set="'+name+'"'+(String(val)===String(v)?' checked':'')+'><span>'+esc(l)+'</span></label>').join('')+'</div>';
   const fld=(l,inner)=>'<div style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:14px">'+esc(l)+inner+'</div>';
   let h=pageHead(t('settings'),'gears');
-  h+='<div class="sec"><h2>'+esc(t('general'))+'</h2><div class="card stack">'+
+  h+=fold('set_general',esc(t('general')),'<div class="stack">'+
     fld(t('language'),seg('lang',[['en','English'],['ar','العربية']],L))+
     fld(t('theme'),seg('theme',[['dark',t('dark')],['light',t('light')]],s.theme))+
     fld(t('weekStart'),seg('weekStart',[[6,DAYS[L][6]],[0,DAYS[L][0]],[1,DAYS[L][1]]],s.weekStart))+
-    fld(t('timeFormat'),seg('h24',[['1',t('h24')],['0',t('h12')]],s.h24?'1':'0'))+'</div></div>';
-  h+='<div class="sec"><h2>'+esc(t('collegeSem'))+'</h2><div class="card stack">'+
+    fld(t('timeFormat'),seg('h24',[['1',t('h24')],['0',t('h12')]],s.h24?'1':'0'))+'</div>',true);
+  h+=fold('set_collegeSem',esc(t('collegeSem')),'<div class="stack">'+
     '<label class="f">'+esc(t('college'))+'<input type="text" data-bind="settings.college" value="'+esc(s.college)+'" placeholder="'+esc(t('collegePh'))+'"></label>'+
     '<label class="f">'+esc(t('semesterName'))+'<input type="text" data-bind="settings.semester.name" value="'+esc(s.semester.name)+'" placeholder="'+esc(t('semesterPh'))+'"></label>'+
-    '<div class="grid2"><label class="f">'+esc(t('semStart'))+'<input type="date" data-bind="settings.semester.start" value="'+esc(s.semester.start)+'"></label><label class="f">'+esc(t('semEnd'))+'<input type="date" data-bind="settings.semester.end" value="'+esc(s.semester.end)+'"></label></div></div></div>';
-  h+='<div class="sec"><h2>'+esc(t('timetable'))+'</h2><div class="row"><button class="btn" data-act="go" data-v="editTT">'+esc(t('editTT'))+'</button><button class="btn" data-act="go" data-v="holidays">'+esc(t('manageHol'))+' ('+S.holidays.length+')</button></div></div>';
-  h+='<div class="sec"><h2>'+esc(t('alertsTitle'))+'</h2><div class="card grid2">'+
+    '<div class="grid2"><label class="f">'+esc(t('semStart'))+'<input type="date" data-bind="settings.semester.start" value="'+esc(s.semester.start)+'"></label><label class="f">'+esc(t('semEnd'))+'<input type="date" data-bind="settings.semester.end" value="'+esc(s.semester.end)+'"></label></div></div>',false);
+  h+=fold('set_timetable',esc(t('grpTimetable')),'<div class="row"><button class="btn" data-act="go" data-v="editTT">'+esc(t('editTT'))+'</button><button class="btn" data-act="go" data-v="holidays">'+esc(t('manageHol'))+' ('+S.holidays.length+')</button></div>',false);
+  h+=fold('set_alertsTitle',esc(t('grpWarn')),'<div class="grid2">'+
     '<label class="f">'+esc(t('redHours'))+'<input type="number" min="1" max="168" data-bind="settings.redHours" data-num value="'+s.redHours+'"></label>'+
-    '<label class="f">'+esc(t('amberDays'))+'<input type="number" min="1" max="30" data-bind="settings.amberDays" data-num value="'+s.amberDays+'"></label></div></div>';
-  h+='<div class="sec"><h2>'+esc(t('gradesAtt'))+'</h2><div class="card grid2">'+
+    '<label class="f">'+esc(t('amberDays'))+'<input type="number" min="1" max="30" data-bind="settings.amberDays" data-num value="'+s.amberDays+'"></label></div>'+
+  '<div class="grid2" style="margin-top:10px">'+
     '<label class="f">'+esc(t('passMark'))+'<input type="number" min="0" max="100" inputmode="decimal" data-bind="settings.passMark" data-num value="'+s.passMark+'"></label>'+
     '<label class="f">'+esc(t('target'))+'<input type="number" min="0" max="100" inputmode="decimal" data-bind="settings.target" data-num value="'+s.target+'"></label>'+
     '<label class="f">'+esc(t('defAbsLimit'))+'<input type="number" min="0" max="99" inputmode="numeric" data-bind="settings.absLimit" value="'+esc(s.absLimit)+'" placeholder="'+esc(t('absLimitPh'))+'"></label>'+
-    '<label class="f">'+esc(t('studyTime'))+'<input type="time" data-bind="settings.studyTime" value="'+esc(s.studyTime)+'"></label></div></div>';
-  h+='<div class="sec"><h2>'+esc(t('share'))+'</h2><p class="muted small" style="margin:0">'+esc(t('shareText'))+'</p><div class="row"><button class="btn pri" data-act="share">'+esc(t('shareBtn'))+'</button>'+
-    (ui.installEvt?'<button class="btn" data-act="install">'+esc(t('install'))+'</button>':'')+'</div></div>';
+    '<label class="f">'+esc(t('studyTime'))+'<input type="time" data-bind="settings.studyTime" value="'+esc(s.studyTime)+'"></label></div>',false);
+  h+=fold('set_share',esc(t('grpShare')),'<p class="muted small" style="margin:0">'+esc(t('shareText'))+'</p><div class="row"><button class="btn" data-act="share">'+esc(t('shareBtn'))+'</button>'+
+    (ui.installEvt?'<button class="btn" data-act="install">'+esc(t('install'))+'</button>':'')+'</div>',false);
   const nf=s.notif, chk=(k,l)=>'<label class="row" style="min-height:44px;gap:12px"><input type="checkbox" data-nf="'+k+'"'+(nf[k]?' checked':'')+' style="width:22px;height:22px;accent-color:var(--teal)"><span class="grow">'+esc(l)+'</span></label>';
-  h+='<div class="sec"><h2>'+esc(t('reminders'))+'</h2><p class="muted small" style="margin:0">'+esc(t('remNote'))+'</p><div class="card stack">'+
+  h+=fold('set_reminders',esc(t('reminders')),'<p class="muted small" style="margin:0">'+esc(t('remNote'))+'</p><div class="stack">'+
     '<div class="row">'+chk('dayStart',t('remDayStart'))+'<input type="time" data-nft="dayStartTime" value="'+esc(nf.dayStartTime)+'" style="max-width:140px" aria-label="'+esc(t('remDayStart'))+'"></div>'+
     '<div class="row">'+chk('dayEnd',t('remDayEnd'))+'<input type="time" data-nft="dayEndTime" value="'+esc(nf.dayEndTime)+'" style="max-width:140px" aria-label="'+esc(t('remDayEnd'))+'"></div>'+
     '<div class="row">'+chk('classStart',t('remClassStart'))+'<select data-nft="before" style="max-width:140px" aria-label="'+esc(t('remBefore'))+'">'+[0,5,10,15,30].map(v=>'<option value="'+v+'"'+(+nf.before===v?' selected':'')+'>'+v+' '+esc(t('min'))+'</option>').join('')+'</select></div>'+
     chk('classEnd',t('remClassEnd'))+
-    '<div><button class="btn pri" data-act="icsReminders">'+I.cal+esc(t('remAdd'))+'</button></div></div></div>';
-  h+='<div class="sec"><h2>'+esc(t('data'))+'</h2><p class="muted small" style="margin:0">'+esc(t('dataNote'))+'</p><div class="row">'+
+    '<div><button class="btn" data-act="icsReminders">'+I.cal+esc(t('remAdd'))+'</button></div></div>',false);
+  h+=fold('set_data',esc(t('data')),'<p class="muted small" style="margin:0">'+esc(t('dataNote'))+'</p><div class="row">'+
     '<button class="btn" data-act="go" data-v="report">'+esc(t('reportBtn'))+'</button>'+
     '<button class="btn" data-act="backup">'+esc(t('backup'))+'</button>'+
     '<label class="btn">'+esc(t('restore'))+'<input type="file" accept=".json,application/json" data-file="restore" class="sr"></label>'+
     '<button class="btn" data-act="icsAll">'+I.cal+esc(t('exportCal'))+'</button>'+
-    '<button class="btn danger" data-act="reset">'+esc(t('reset'))+'</button></div></div>';
+    '<button class="btn danger" data-act="reset">'+esc(t('reset'))+'</button></div>',false);
   const fb=feedbackURL();
-  h+='<div class="sec"><h2>'+esc(t('about'))+'</h2><div class="card row" style="justify-content:space-between">'+logoSVG(40)+'<div class="grow"><b>'+esc(t('appName'))+'</b><div class="muted small">'+esc(t('version',{v:APP_VERSION}))+(isStandalone()?' · '+esc(t('installed')):'')+'</div></div>'+
-    (fb?'<a class="btn" href="'+esc(fb)+'" target="_blank" rel="noopener">'+esc(t('feedback'))+'</a>':'')+'</div>'+(!ui.installEvt&&!isStandalone()&&/iphone|ipad/i.test(navigator.userAgent)?'<p class="muted small" style="margin:0">'+esc(t('installHint'))+'</p>':'')+'</div>';
+  h+=fold('set_about',esc(t('about')),'<div class="row" style="justify-content:space-between">'+logoSVG(40)+'<div class="grow"><b>'+esc(t('appName'))+'</b><div class="muted small">'+esc(t('version',{v:APP_VERSION}))+(isStandalone()?' · '+esc(t('installed')):'')+'</div></div>'+
+    (fb?'<a class="btn" href="'+esc(fb)+'" target="_blank" rel="noopener">'+esc(t('feedback'))+'</a>':'')+'</div>'+(!ui.installEvt&&!isStandalone()&&/iphone|ipad/i.test(navigator.userAgent)?'<p class="muted small" style="margin:0">'+esc(t('installHint'))+'</p>':'')+'',false);
   return h;
 }
 function renderModal(){
@@ -878,6 +916,16 @@ function renderModal(){
   return '';
 }
 
+/* ========== v0.5 clean & clear helpers ========== */
+/* a folded section that remembers whether it was open */
+function fold(key,title,body,defOpen){ const o=key in ui.open?ui.open[key]:!!defOpen;
+  return '<details class="fold"'+(o?' open':'')+' data-det="'+key+'"><summary><span class="grow">'+title+'</span><span class="chev" aria-hidden="true">'+I.right+'</span></summary><div class="fbody">'+body+'</div></details>'; }
+/* a tip shown until the user taps "Got it" */
+function tipOnce(key,text){ if((S.tips||[]).includes(key)) return ''; return '<div class="tip"><span class="grow">'+esc(text)+'</span><button class="btn sm" data-act="tipSeen" data-k="'+key+'">'+esc(t('gotIt'))+'</button></div>'; }
+/* first N items + a "See all" toggle */
+function capList(key,items,n,render){ if(items.length<=n) return items.map(render).join(''); const all=!!ui.open[key];
+  return (all?items:items.slice(0,n)).map(render).join('')+'<button class="btn sm ghost" data-act="toggleAll" data-k="'+key+'">'+esc(all?t('showLess'):t('seeAll',{n:items.length}))+'</button>'; }
+
 /* ========== stage 2: subjects, grades, attendance, study plan ========== */
 /* every warning for one subject: its grade/attendance alerts + alerts on its tasks */
 function subjectAlerts(c){ return courseAlerts(c).concat(S.events.filter(e=>e.courseId===c.id).map(ev=>({ev,a:alertOf(ev)})).filter(x=>x.a)); }
@@ -901,7 +949,7 @@ function weeklyTimes(c){
 }
 function viewSubjects(){
   let h=pageHead(t('subjects'),'books')+(S.courses.length?'<div style="margin:-4px 0 12px"><button class="btn sm" data-act="go" data-v="report">'+esc(t('reportBtn'))+'</button></div>':'')+'<div class="stack">';
-  if(!S.courses.length) h+='<div class="empty">'+esc(t('noSubjects'))+' <button class="btn sm" data-act="go" data-v="editTT">'+esc(t('setupTT'))+'</button></div>';
+  if(!S.courses.length) h+='<div class="empty stack" style="align-items:center">'+esc(t('firstSubjects'))+'<button class="btn pri" data-act="go" data-v="editTT">'+esc(t('setupTT'))+'</button></div>';
   S.courses.forEach(c=>{
     const al=subjectAlerts(c), lvl=al.some(x=>x.a.lvl==='red')?'red':al.length?'amber':'';
     const up=S.events.filter(e=>e.courseId===c.id&&!e.done&&e.type!=='study').length;
@@ -918,16 +966,24 @@ function viewSubject(){
   let h='<div class="row" style="margin-bottom:12px"><button class="iconbtn" data-act="go" data-v="subjects" aria-label="'+esc(t('allSubjects'))+'">'+(L==='ar'?I.right:I.left)+'</button>'+
     '<span class="cc" style="background:'+esc(c.color)+';font-size:14px">'+esc(c.code)+'</span><h1 class="grow" style="font-size:22px">'+esc(c.name||c.code)+'</h1>'+sceneSVG('books',56)+'</div>';
   if(c.teacher||c.room) h+='<p class="muted" style="margin:0 0 8px">'+esc([c.teacher,c.room].filter(Boolean).join(' · '))+'</p>';
+  const tab=ui.subjTab||'overview', TABS=[['overview','tabOverview'],['tasks','events'],['grades','grades'],['attendance','attendance']];
+  h+='<div class="tabs" role="tablist">'+TABS.map(([k,l])=>'<button role="tab" aria-selected="'+(tab===k)+'" data-act="subjTab" data-t="'+k+'">'+esc(t(l))+'</button>').join('')+'</div>';
+  if(tab==='overview'){
   /* warnings for this subject */
   const al=subjectAlerts(c);
   if(al.length) h+='<div class="sec watch"><h2 class="lvl-red">'+I.warn+esc(t('watchOut'))+'</h2>'+al.map(alertItem).join('')+'</div>';
   /* classes */
   const wt=weeklyTimes(c);
   h+='<div class="sec"><h2>'+esc(t('classesWeek'))+'</h2>'+(wt.length?'<div class="card stack" style="gap:6px">'+wt.map(x=>'<div class="row"><b style="min-width:90px">'+esc(DAYS[L][x.d])+'</b><span class="muted">'+esc(fmtTime(x.start))+'–'+esc(fmtTime(x.end))+'</span></div>').join('')+'</div>':'<div class="empty">—</div>')+'</div>';
+  h+='<div class="sec"><div class="stack" style="gap:8px">'+meterRows(c)+'</div></div>';
+  }
+  if(tab==='tasks'){
   /* events */
   const evs=S.events.filter(e=>e.courseId===c.id&&!e.done).sort((x,y)=>(x.date||'9999')<(y.date||'9999')?-1:1);
   h+='<div class="sec"><h2>'+esc(t('events'))+'</h2>'+(evs.length?evs.map(e=>{const a=alertOf(e);return evItem(e,a&&a.lvl);}).join(''):'<div class="empty">'+esc(t('noEvCourse'))+'</div>')+
     '<div><button class="btn" data-act="addFor" data-id="'+c.id+'">'+I.add+esc(t('addEvent'))+'</button></div></div>';
+  }
+  if(tab==='grades'){
   /* grades */
   h+='<div class="sec"><h2>'+esc(t('grades'))+'</h2><div class="card stack">';
   h+='<div class="grid2"><label class="f">'+esc(t('passMark'))+'<input type="number" inputmode="decimal" data-cid="'+c.id+'" data-cf="passMark" value="'+esc(c.passMark)+'" placeholder="'+S.settings.passMark+'"></label>'+
@@ -956,6 +1012,8 @@ function viewSubject(){
   }
   h+='<label class="f" style="max-width:220px">'+esc(t('credits'))+'<input type="number" inputmode="decimal" data-cid="'+c.id+'" data-cf="credits" value="'+esc(c.credits)+'"></label>';
   h+='</div></div>';
+  }
+  if(tab==='attendance'){
   /* attendance */
   const n=c.absences.length;
   h+='<div class="sec"><h2>'+esc(t('attendance'))+'</h2><div class="card stack">';
@@ -967,6 +1025,7 @@ function viewSubject(){
   if(n) h+='<div class="stack" style="gap:6px">'+c.absences.slice().sort((a,b)=>a.date<b.date?1:-1).map(a=>'<div class="hrow"><span class="grow">'+esc(fmtDate(a.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))+'</span><button class="iconbtn" data-act="delAbs" data-id="'+a.id+'" aria-label="'+esc(t('del'))+'">'+I.trash+'</button></div>').join('')+'</div>';
   else h+='<div class="muted small">'+esc(t('noAbsences'))+'</div>';
   h+='</div></div>';
+  }
   return h;
 }
 function studyPlanBox(ev){
@@ -1280,7 +1339,7 @@ function workloadChart(){
     const evs=S.events.filter(e=>!e.done&&e.type!=='study'&&e.date===ds), ex=evs.filter(e=>e.type==='exam'||e.type==='quiz').length;
     days.push({ds,d,ex,ot:evs.length-ex}); }
   const max=Math.max(...days.map(x=>x.ex+x.ot));
-  let h='<div class="sec viz"><h2>'+esc(t('workload'))+'</h2>';
+  let h='<div class="viz stack" style="gap:10px">';
   if(!max) return h+'<div class="empty">'+esc(t('noLoad'))+'</div></div>';
   const W=360, H=150, top=16, base=118, pl=22, pr=4, step=(W-pl-pr)/14, bw=Math.min(14,step*0.62), unit=(base-top)/Math.max(max,2), GAP=2;
   let svg='';
@@ -1658,6 +1717,9 @@ const A = {
   doReset(){ const lang=S.settings.lang; S=defaults(); S.settings.lang=lang; try{ localStorage.removeItem(KEY); }catch(e){} save(); ui.modal=null; ui.step=0; ui.ttMode=null; ui.brush=null; ui.ocr={busy:false,p:0,msg:'',kind:''}; ui.view='home'; render(); window.scrollTo(0,0); },
   openBlock(d){ ui.modal={type:'block',id:d.id,d:+d.d,s:+d.s,e:+d.e,date:d.date}; render(); },
   closeModal(){ ui.modal=null; render(); },
+  tipSeen(d){ S.tips=(S.tips||[]).concat(d.k); save(); render(); },
+  toggleAll(d){ ui.open[d.k]=!ui.open[d.k]; render(); },
+  subjTab(d){ ui.subjTab=d.t; render(); },
   repTheme(d){ ui.repTheme=d.t; render(); },
   printReport(){ window.print(); },
   demo(){ loadDemo(); },
@@ -1670,7 +1732,7 @@ const A = {
   doImport(){ applyShared(ui.modal.data); ui.modal=null; S.setupDone=true; save(); ui.view='week'; render(); toast(t('imported')); },
   async install(){ const e=ui.installEvt; if(!e) return; e.prompt(); try{ await e.userChoice; }catch(x){} ui.installEvt=null; render(); },
   icsReminders(){ const r=buildReminderICS(); if(!r.n){ toast(t('remNone')); return; } download('daftar-reminders.ics',r.ics,'text/calendar'); toast(t('remDone',{n:r.n})); },
-  openSubject(d){ ui.subjectId=d.id; ui.view='subject'; ui.modal=null; render(); window.scrollTo(0,0); },
+  openSubject(d){ if(ui.subjectId!==d.id) ui.subjTab='overview'; ui.subjectId=d.id; ui.view='subject'; ui.modal=null; render(); window.scrollTo(0,0); },
   markAbsent(d){ const c=course(d.id); if(!c) return; const dt=d.date||($('#absDate')&&$('#absDate').value)||dstr(new Date()); c.absences.push({id:uid(),date:dt}); save(); ui.modal=null; render(); toast(t('absentSaved')); },
   delAbs(d){ const c=course(ui.subjectId); if(c){ c.absences=c.absences.filter(a=>a.id!==d.id); save(); render(); } },
   addGrade(){ const c=course(ui.subjectId); if(c){ c.grading.push({id:uid(),name:'',weight:'',score:'',max:'100'}); save(); render(); } },
@@ -1719,7 +1781,7 @@ document.addEventListener('change',async e=>{
     if(ds.file==='restore'){ try{ const o=JSON.parse(text); if(!o||!o.settings||!Array.isArray(o.courses)) throw 0; S=merge(defaults(),o); save(); ui.view='home'; render(); toast(t('restored')); }catch(x){ toast(t('invalidFile')); } }
   }
 });
-document.addEventListener('toggle',e=>{ if(e.target.dataset&&e.target.dataset.det==='done') ui.showDone=e.target.open; },true);
+document.addEventListener('toggle',e=>{ const k=e.target.dataset&&e.target.dataset.det; if(k){ ui.open[k]=e.target.open; if(k==='done') ui.showDone=e.target.open; } },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&ui.modal){ ui.modal=null; render(); } });
 setInterval(()=>{ if(S.setupDone&&(ui.view==='home'||ui.view==='week')&&!ui.modal&&!document.activeElement.matches('input,textarea,select')) render(); },60000);
 document.getElementById('favicon').href='data:image/svg+xml,'+encodeURIComponent(logoSVG(64));
